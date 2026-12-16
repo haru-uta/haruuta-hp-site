@@ -661,16 +661,16 @@ fieldset.f-row > legend{display:block;padding:0;margin:0;font-family:var(--body)
 .pro-lead{font-size:1.02rem;line-height:2.1}
 .pro-page h2{font-size:1.35rem;margin:46px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
 .pro-steps{counter-reset:ps;list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pro-steps li{counter-increment:ps;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px 64px;position:relative;line-height:1.95}
-.pro-steps li::before{content:counter(ps);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sage-ink);color:var(--white);display:grid;place-items:center;font-family:var(--display)}
+.pro-steps>li{counter-increment:ps;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px 64px;position:relative;line-height:1.95}
+.pro-steps>li::before{content:counter(ps);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sage-ink);color:var(--white);display:grid;place-items:center;font-family:var(--display)}
 .pro-steps b{display:block;color:var(--deep)}
-.pro-check::before{content:none!important}
+.pro-check{counter-increment:none!important}.pro-check::before{content:none!important}
 .pro-check{padding-left:18px!important}
 .pro-check ul{margin:.5em 0 0;padding-left:1.4em;display:grid;gap:2px}
 .pro-dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
 .pro-dl dt,.pro-dl dd{margin:0;padding:12px 8px;border-bottom:1px solid var(--line);line-height:1.9}
 .pro-dl dt{color:var(--deep);font-weight:500}
-@media (max-width:560px){.pro-dl{grid-template-columns:1fr}.pro-dl dt{border-bottom:0;padding-bottom:0}.pro-steps li{padding-left:56px}}
+@media (max-width:560px){.pro-dl{grid-template-columns:1fr}.pro-dl dt{border-bottom:0;padding-bottom:0}.pro-steps>li{padding-left:56px}}
 .pro-list{line-height:2;padding-left:1.2em}
 .pro-contact{display:grid;gap:10px}
 .pro-ask{display:block;margin-top:8px;font-size:.9rem;color:var(--sub,#5b6b62);background:var(--white);border-left:3px solid var(--sage);padding:6px 10px;border-radius:0 8px 8px 0}
