@@ -95,12 +95,7 @@
       next.signal = controller.signal;
       return fetch(url, next).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
     };
-    var stopForm = function (message) {
-      cf.hidden = true;
-      var note = document.querySelector('.form-phone-note');
-      if (note) note.textContent = message;
-    };
-    var getTicket = function () { return fetchWithTimeout(SRC + '?type=form', { cache: 'no-store' }, 15000).then(function (r) { return r.json(); }).then(function (x) { if (x && x.stopped) { stopForm(x.message || 'ただいまフォームでの受付を止めています。'); return; } if (x && x.ok) ticket = x.ticket; }).catch(function () {}); };
+    var getTicket = function () { return fetchWithTimeout(SRC + '?type=form', { cache: 'no-store' }, 15000).then(function (r) { return r.json(); }).then(function (x) { if (x && x.ok) ticket = x.ticket; }).catch(function () {}); };
     getTicket();
     var errBox = document.getElementById('c-error'), sub = document.getElementById('c-submit');
     var msgEl = document.getElementById('c-msg'), countEl = document.getElementById('c-count'), leftEl = document.getElementById('c-left');
@@ -481,7 +476,6 @@
         if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
-    pick(tabs[0]);
   }
   // 上限額の計算は送信しない（Enter で画面が読み直されないように。ページ内の onsubmit は守りの指示で止まるのでここで）
   var fpForm = document.getElementById('fp-calc');
