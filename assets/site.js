@@ -95,7 +95,16 @@
       next.signal = controller.signal;
       return fetch(url, next).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
     };
-    var getTicket = function () { return fetchWithTimeout(SRC + '?type=form', { cache: 'no-store' }, 15000).then(function (r) { return r.json(); }).then(function (x) { if (x && x.ok) ticket = x.ticket; }).catch(function () {}); };
+    var stopForm = function (message) {
+      cf.hidden = true;
+      var note = document.querySelector('.form-phone-note');
+      if (!note) return;
+      // 電話番号は押せるリンクのまま残す（猪八戒 12/16）
+      var parts = String(message || '').split('092-410-6392');
+      if (parts.length === 2) setPhoneMessage(note, parts[0], parts[1]);
+      else setPhoneMessage(note, String(message || '') + ' お電話（', '）でご連絡ください。');
+    };
+    var getTicket = function () { return fetchWithTimeout(SRC + '?type=form', { cache: 'no-store' }, 15000).then(function (r) { return r.json(); }).then(function (x) { if (x && x.stopped) { stopForm(x.message || 'ただいまフォームでの受付を止めています。'); return; } if (x && x.ok) ticket = x.ticket; }).catch(function () {}); };
     getTicket();
     var errBox = document.getElementById('c-error'), sub = document.getElementById('c-submit');
     var msgEl = document.getElementById('c-msg'), countEl = document.getElementById('c-count'), leftEl = document.getElementById('c-left');
@@ -222,6 +231,8 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (res && res.ok) { cf.reset(); cf.hidden = true; var done = document.getElementById('contact-done'); done.hidden = false; document.getElementById('form').scrollIntoView(); var dh = done.querySelector('h2'); if (dh) { dh.setAttribute('tabindex', '-1'); dh.focus(); } return; }
+          // 送ったときに受付を止めていたら、フォームを隠して電話の案内だけにする（猪八戒 12/16）
+          if (res && res.stopped) { stopForm(res.message || (res.errors || []).join('\n')); errBox.hidden = true; return; }
           var msg = (res && res.errors || []).join('\n') || '送信できませんでした';
           if (/開き直して|もう一度/.test(msg)) getTicket();
           var known = new Error(msg); known.known = true; throw known;
@@ -476,6 +487,7 @@
         if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
+    pick(tabs[0]);
   }
   // 上限額の計算は送信しない（Enter で画面が読み直されないように。ページ内の onsubmit は守りの指示で止まるのでここで）
   var fpForm = document.getElementById('fp-calc');
